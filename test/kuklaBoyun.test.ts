@@ -1,0 +1,27 @@
+/** Boynu baştan ayırma: kesim yalnız boynun sütunlarındadır, sağdaki uzun çene kesim satırının altına inince de bütün kalır. */
+import { describe, expect, it } from 'vitest';
+import { boyunBul, boynuSil } from '../src/kukla/boyun.ts';
+
+const W = 200, ALT = 170, TEN = [200, 160, 120], AGIZ = [120, 30, 30];
+type Kutu = readonly [x0: number, y0: number, x1: number, y1: number, renk?: number[]];
+/** Kutulardan yapılmış baş: kafa, soldaki boyun, istenirse çene. */
+const cizim = (...kutular: Kutu[]) => { const d = new Uint8ClampedArray(W * W * 4); for (const [x0, y0, x1, y1, renk = TEN] of [[30, 20, 180, 100], [40, 100, 90, W], ...kutular] as Kutu[]) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) d.set([...renk, 255], (y * W + x) * 4); return d; };
+const sil = (yuz: Uint8ClampedArray, sakin: Uint8ClampedArray) => { const d = yuz.slice(); boynuSil(d, sakin, W, boyunBul(sakin, W, ALT, 12)); return (x: number, y: number) => d[(y * W + x) * 4 + 3]!; };
+
+describe('boyun', () => {
+  it('sütunlarını kesim satırından bulur; soldaki saç ucunu ve sağdaki çeneyi boyun saymaz', () => {
+    const b = boyunBul(cizim([20, 100, 28, 185], [120, 100, 180, 190]), W, ALT, 12); expect(b.kenar(ALT)).toEqual([40, 89]); expect(b.kenar(130)).toEqual([40, 89]); expect(b.ust).toBeGreaterThanOrEqual(98); expect(b.ust).toBeLessThanOrEqual(102); expect(b.cene).toBeGreaterThan(b.ust); expect(b.cene).toBeLessThan(ALT);
+  });
+  it('kesim satırının altına inen çene silinmez ve soldurulmaz, boyun silinir', () => {
+    const sakin = cizim([120, 100, 180, 190]), a = sil(sakin, sakin); for (const [x, y] of [[122, 150], [150, 160], [150, 172], [178, 188]] as const) expect(a(x, y), `çene ${x},${y}`).toBe(255); for (const [x, y] of [[41, 165], [65, 172], [88, 190]] as const) expect(a(x, y), `boyun ${x},${y}`).toBe(0);
+  });
+  it('açılan ağzın boynun önüne düşen çenesi de kesim satırında kalır', () => {
+    const sakin = cizim([120, 100, 180, 130]), a = sil(cizim([70, 100, 180, 190, AGIZ]), sakin); for (const [x, y] of [[85, 150], [86, 165], [100, 178], [150, 188]] as const) expect(a(x, y), `çene ${x},${y}`).toBeGreaterThan(250); expect(a(50, 172)).toBe(0);
+  });
+  it('kısa boyunda çene boynun sütunlarına iner; çizgisi başta kalır, altındaki boyun silinir', () => {
+    const CIZGI = [20, 18, 16], sakin = cizim([30, 100, 180, 140], [30, 140, 180, 148, CIZGI]), b = boyunBul(sakin, W, ALT, 12), a = sil(sakin, sakin); expect(b.tavan(65)).toBeGreaterThanOrEqual(146); expect(b.tavan(65)).toBeLessThanOrEqual(150); for (const y of [120, 142, 146]) expect(a(65, y), `çene ${y}`).toBe(255); expect(a(65, 172)).toBe(0);
+  });
+  it('yakanın önünde baştan kalan boyun durmaz', () => {
+    const sakin = cizim(), d = sakin.slice(), b = boyunBul(sakin, W, ALT, 12); boynuSil(d, sakin, W, b, (x) => (x < 60 ? 125 : Infinity)); const yer = (x: number, y: number) => d[(y * W + x) * 4 + 3]!; expect(yer(45, 126)).toBe(0); expect(yer(80, 126)).toBeGreaterThan(200); expect(yer(45, 60)).toBe(255);
+  });
+});

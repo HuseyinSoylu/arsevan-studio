@@ -1,0 +1,29 @@
+{
+  "name": "arsevan-studio",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "description": "Kendi karakterini konuşturan, yerelde çalışan dikey video stüdyosu",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node baslat.mjs",
+    "gelistir": "vite",
+    "derle": "tsc --noEmit && vite build",
+    "paketle": "node araclar/paketle.mjs",
+    "paket-dene": "node araclar/paket-dene.mjs",
+    "sunucu": "node sunucu/ana.ts",
+    "test": "vitest run",
+    "test:ekran": "node test/ekran/ekran.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/shantell-sans": "6.0.1",
+    "@types/node": "24.19.5",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,34 @@
+ARSEVAN STUDIO
+Başından geçeni kendi sesinle anlat, bir çizgi film karakteri videoda oynasın.
+
+ÖNCE PROGRAMI AÇ
+Bu klasördeki Arsevan-Studio dosyasına çift tıkla. Siyah bir pencere açılır, onu kapatma.
+İlk seferde yaklaşık 160 MB iner. Bitince program tarayıcında açılır.
+
+YAPAY ZEKÂM YAPSIN
+Karakterini anlatırsın, yapay zekâ çizer. Karakter yürür, konuşur, eşya tutar.
+1. ChatGPT'nin Windows uygulamasını aç. Sol üstteki menüden Codex'i seç (kısayolu Alt+3).
+2. Ctrl+O'ya bas ve bu klasörü seç.
+3. Aşağıdaki dört satırı yapıştır, noktalı yere videoda ne anlatmak istediğini yaz.
+
+Bu klasördeki AGENTS.md dosyasını oku ve benimle bir video yap. Kod bilmiyorum, beni adım adım yönlendir.
+Karakterden başla. Karakterimi tarif etmediysem önce nasıl biri olacağını sor, sonra üç taslak çiz, birini ben seçeyim.
+Videonun konusu: ...
+AGENTS.md dosyasını göremiyorsan başka bir şey yapma. Bana Codex'e geçip Ctrl+O ile klasörü açmamı söyle.
+
+4. Karakterini seç, konuşma metnini onayla, sesini kaydet. Kalanını o yapar.
+Claude Code veya Gemini CLI kullanıyorsan bu klasörü orada aç, aynı mesajı yaz.
+
+KENDİM YAPACAĞIM
+Hazır bir karakter senin sesinle konuşur. Hesap açman gerekmez.
+1. Tarayıcıda açılan sayfada "Kendim yapacağım"a bas.
+2. Karakterini ve arkasındaki yeri seç, sesini kaydet.
+3. "Videoyu yap"a bas, bitince indir.
+
+NEREDE NE VAR
+Videom: şu an yaptığın video. Karakterim: karakterlerin. Videolarım: bütün videoların.
+Sayfayı kapattıysan Arsevan-Studio dosyasına yeniden çift tıkla, yaptıkların silinmez.
+Programı kapatmak için siyah pencereyi kapat.
+Sorun sürerse https://github.com/benarsevan/arsevan-studio/issues adresine yaz, bu klasördeki SORUN-RAPORU.txt dosyasını da ekle. GitHub hesabı gerekir, yazdığını herkes görür. Sesin ve yazdıkların raporda yoktur.
+Bu klasörü silmeden önce dosyalar, karakterler ve videolar klasörlerini başka yere kopyala, yoksa onlar da silinir.
+Yeni sürüme geçerken yeni ZIP'i ayrı bir klasöre ayıkla, bu üç klasörü oraya kopyala. Kayıtların kendiliğinden gelir.

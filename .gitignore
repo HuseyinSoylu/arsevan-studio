@@ -1,0 +1,10 @@
+/node_modules/
+/dist/
+/parcalar/
+/cikti/
+/dosyalar/
+/calisma/
+/videolar/
+*.log
+/SORUN-RAPORU.txt
+/araclar/ic-adlar.txt

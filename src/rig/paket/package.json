@@ -1,0 +1,10 @@
+{
+  "name": "karakter-motoru",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Canvas2D ile çalışan, parçalı 2D karakter motoru",
+  "type": "module",
+  "exports": "./index.ts",
+  "engines": { "node": ">=22.13" },
+  "license": "MIT"
+}

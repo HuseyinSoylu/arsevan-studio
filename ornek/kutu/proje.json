@@ -1,0 +1,192 @@
+{
+ "surum": 2,
+ "konu": "Kutudan çıkan kutu",
+ "karakter": {
+  "ad": "Doru"
+ },
+ "cizim": {
+  "tur": "hazir",
+  "kim": "at"
+ },
+ "fps": 24,
+ "mizac": "dogal",
+ "kurgu": {
+  "stil": "komik"
+ },
+ "sahneler": [
+  {
+   "anlati": "Kapıma bir kutu gelmiş, içeri aldım.\nKomşu merak etti, içinde ne var dedi.\nAçtım, içinden bir kutu daha çıktı.\nAkşam oldu, hâlâ kutu açıyorum.\nEn küçüğünden bir not çıktı.\nÜrün yolda, kutusunu önden gönderdik.",
+   "kadraj": "orta",
+   "hareket": "anlat",
+   "ses": {
+    "dosya": "ses.wav",
+    "ad": "Örnek ses",
+    "sureMs": 18110,
+    "metin": "Kapıma bir kutu gelmiş, içeri aldım.\nKomşu merak etti, içinde ne var dedi.\nAçtım, içinden bir kutu daha çıktı.\nAkşam oldu, hâlâ kutu açıyorum.\nEn küçüğünden bir not çıktı.\nÜrün yolda, kutusunu önden gönderdik.",
+    "duyulan": [
+     { "soz": "Kapıma", "bas": 110, "son": 365 },
+     { "soz": "bir", "bas": 365, "son": 510 },
+     { "soz": "kutu", "bas": 510, "son": 1130 },
+     { "soz": "gelmiş,", "bas": 1130, "son": 1710 },
+     { "soz": "içeri", "bas": 2080, "son": 2590 },
+     { "soz": "aldım.", "bas": 2590, "son": 2950 },
+     { "soz": "Komşu", "bas": 3450, "son": 4000 },
+     { "soz": "merak", "bas": 4000, "son": 4320 },
+     { "soz": "etti,", "bas": 4320, "son": 4690 },
+     { "soz": "içinde", "bas": 5060, "son": 5466 },
+     { "soz": "ne", "bas": 5466, "son": 5640 },
+     { "soz": "var", "bas": 5640, "son": 5900 },
+     { "soz": "dedi.", "bas": 5900, "son": 6370 },
+     { "soz": "Açtım,", "bas": 6870, "son": 7250 },
+     { "soz": "içinden", "bas": 7620, "son": 7960 },
+     { "soz": "bir", "bas": 7960, "son": 8130 },
+     { "soz": "kutu", "bas": 8130, "son": 8770 },
+     { "soz": "daha", "bas": 8770, "son": 9250 },
+     { "soz": "çıktı.", "bas": 9250, "son": 9690 },
+     { "soz": "Akşam", "bas": 10190, "son": 10560 },
+     { "soz": "oldu,", "bas": 10560, "son": 10930 },
+     { "soz": "hâlâ", "bas": 10930, "son": 11300 },
+     { "soz": "kutu", "bas": 11300, "son": 11600 },
+     { "soz": "açıyorum.", "bas": 11600, "son": 12140 },
+     { "soz": "En", "bas": 12140, "son": 12630 },
+     { "soz": "küçüğünden", "bas": 13140, "son": 13389 },
+     { "soz": "bir", "bas": 13389, "son": 13480 },
+     { "soz": "not", "bas": 13480, "son": 13960 },
+     { "soz": "çıktı.", "bas": 13960, "son": 14500 },
+     { "soz": "Ürün", "bas": 15010, "son": 15350 },
+     { "soz": "yolda,", "bas": 15350, "son": 15840 },
+     { "soz": "kutusunu", "bas": 16220, "son": 16850 },
+     { "soz": "önden", "bas": 16850, "son": 17150 },
+     { "soz": "gönderdik.", "bas": 17150, "son": 17810 }
+    ]
+   }
+  }
+ ],
+ "malzeme": {
+  "mekanlar": {
+   "ev": {
+    "resim": "mekan.png",
+    "yer": 66,
+    "on": ""
+   }
+  },
+  "esyalar": {
+   "kutu": {
+    "kagit": "esya.png",
+    "sira": 1,
+    "acik": 2,
+    "boy": 22,
+    "buhar": false
+   },
+   "kutucuk": {
+    "kagit": "esya.png",
+    "sira": 3,
+    "acik": 0,
+    "boy": 10,
+    "buhar": false
+   }
+  },
+  "yanlar": {
+   "komsu": {
+    "kagit": "yan.png",
+    "sira": 1,
+    "boy": 90
+   }
+  }
+ },
+ "cekimler": [
+  {
+   "soz": "Kapıma bir kutu gelmiş, içeri aldım.",
+   "mekan": "ev",
+   "olanlar": [
+    {
+     "kim": "ben",
+     "yer": -25
+    },
+    {
+     "esya": "kutu",
+     "nasil": "cikar",
+     "yer": "ben"
+    },
+    {
+     "kim": "ben",
+     "yap": "yuru",
+     "yer": 22
+    }
+   ]
+  },
+  {
+   "soz": "Komşu merak etti, içinde ne var dedi.",
+   "kadraj": "genis",
+   "olanlar": [
+    {
+     "kim": "komsu",
+     "yap": "yuru",
+     "yer": 78
+    },
+    {
+     "an": "ne",
+     "kim": "ben",
+     "duygu": "gulumse",
+     "bak": "komsu"
+    }
+   ]
+  },
+  {
+   "soz": "Açtım, içinden bir kutu daha çıktı.",
+   "vurgu": "kutu daha",
+   "kadraj": "yakin",
+   "bak": "kutu",
+   "olanlar": [
+    {
+     "esya": "kutu",
+     "nasil": "degis"
+    },
+    {
+     "an": "daha",
+     "esya": "kutucuk",
+     "nasil": "cikar",
+     "nereden": "kutu",
+     "yer": "ben"
+    }
+   ]
+  },
+  {
+   "soz": "Akşam oldu, hâlâ kutu açıyorum.",
+   "gun": "aksam",
+   "olanlar": [
+    {
+     "an": "hâlâ",
+     "kim": "ben",
+     "duygu": "bikkin"
+    },
+    {
+     "an": "açıyorum",
+     "kim": "komsu",
+     "duygu": "saskin"
+    }
+   ]
+  },
+  {
+   "soz": "En küçüğünden bir not çıktı. Ürün yolda, kutusunu önden gönderdik.",
+   "olanlar": [
+    {
+     "esya": "kutu",
+     "nasil": "birak",
+     "yer": 50
+    },
+    {
+     "an": "not",
+     "kim": "ben",
+     "bak": "kutucuk"
+    },
+    {
+     "an": "önden",
+     "kim": "ben",
+     "yap": "omuzSilk",
+     "duygu": "kahkaha"
+    }
+   ]
+  }
+ ]
+}

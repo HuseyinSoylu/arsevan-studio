@@ -1,0 +1,62 @@
+{
+  "surum": 1,
+  "adim": 5,
+  "konu": "Erken uyanıp işe geç kalmak",
+  "karakter": {
+    "ad": "Şevket",
+    "gorunus": "Orta yaşlı, gri tekir bir kedi. Kırışık krem gömlek, gevşek lacivert kravat ve lacivert pantolon giyiyor.",
+    "huy": "Sabırlı ve yorgun. Aksilikleri ciddi bir yüzle anlatır."
+  },
+  "tarz": {
+    "cizgi": "ince",
+    "renk": "canli",
+    "zemin": "oda",
+    "not": ""
+  },
+  "mizac": "coskulu",
+  "cizim": {
+    "tur": "hazir"
+  },
+  "fps": 24,
+  "kurgu": {
+    "stil": "sakin"
+  },
+  "sahneler": [
+    {
+      "anlati": "Selam! Bu sabah alarmdan önce uyandım.",
+      "gorsel": "Şevket odasında durur ve izleyiciye el sallar.",
+      "kadraj": "uzak",
+      "hareket": "selam",
+      "ses": {
+        "dosya": "ornek-1.wav",
+        "ad": "Örnek ses",
+        "sureMs": 3052,
+        "metin": "Selam! Bu sabah alarmdan önce uyandım."
+      }
+    },
+    {
+      "anlati": "Kahvaltı yaptım, masayı topladım. Daha bir saatim vardı.",
+      "gorsel": "Şevket sabahını elleriyle anlatır.",
+      "kadraj": "orta",
+      "hareket": "anlat",
+      "ses": {
+        "dosya": "ornek-2.wav",
+        "ad": "Örnek ses",
+        "sureMs": 4425,
+        "metin": "Kahvaltı yaptım, masayı topladım. Daha bir saatim vardı."
+      }
+    },
+    {
+      "anlati": "Biraz oturayım dedim. İşe yine geç kaldım.",
+      "gorsel": "Şevket elini kaldırır ve düşünür.",
+      "kadraj": "yakin",
+      "hareket": "dusun",
+      "ses": {
+        "dosya": "ornek-3.wav",
+        "ad": "Örnek ses",
+        "sureMs": 3331,
+        "metin": "Biraz oturayım dedim. İşe yine geç kaldım."
+      }
+    }
+  ]
+}

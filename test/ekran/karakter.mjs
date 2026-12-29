@@ -1,0 +1,21 @@
+/** Kodla çizilen deneme karakteri: tek resim, düz zemin. Sohbetten inen resmin yerine geçer. agiz: setteki ağız çizimi (kapali, a, e). poz: bir kolu açık duran ayrı çizim. */
+export async function karakterResmi(s, { agiz = 'kapali', poz = false, tur = 'image/jpeg', zemin = '#6f9c8c' } = {}) {
+  const { b64, kutu } = await s.evaluate(([agiz, poz, tur, zemin]) => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 1536; const k = c.getContext('2d'), M = '#1b1c22'; k.fillStyle = zemin; k.fillRect(0, 0, 1024, 1536); k.lineJoin = k.lineCap = 'round'; k.strokeStyle = M;
+    const yol = (d, renk, en = 9) => { const p = new Path2D(d); if (renk) { k.fillStyle = renk; k.fill(p); } k.lineWidth = en; k.stroke(p); }, elips = (x, y, a, b, renk, en = 8) => { k.beginPath(); k.ellipse(x, y, a, b, 0, 0, 7); k.fillStyle = renk; k.fill(); k.lineWidth = en; k.stroke(); };
+    yol('M418 880 L404 1400 L498 1404 L514 980 L530 1404 L624 1400 L608 880 Z', '#39465c'); yol('M396 1396 Q340 1448 372 1456 L500 1456 L500 1398 Z', '#c9b49a'); yol('M628 1396 Q684 1448 652 1456 L528 1456 L528 1398 Z', '#c9b49a');
+    const kol = (y, dis) => { const x = (a) => 512 + y * a; yol(`M${x(112)} 506 Q${x(176)} 520 ${x(188 + dis * 0.5)} 610 L${x(196 + dis)} 716 Q${x(208 + dis)} 742 ${x(206 + dis)} 780 L${x(212 + dis)} 868 L${x(158 + dis)} 874 L${x(146 + dis * 0.9)} 760 L${x(130 + dis * 0.6)} 640 Q${x(118)} 590 ${x(104)} 580 Z`, '#e9e2d2'); yol(`M${x(160 + dis)} 846 L${x(212 + dis)} 840`, null, 6); yol(`M${x(162 + dis)} 874 L${x(208 + dis)} 868 Q${x(232 + dis)} 920 ${x(222 + dis)} 962 Q${x(214 + dis)} 990 ${x(200 + dis)} 966 Q${x(192 + dis)} 1000 ${x(182 + dis)} 968 Q${x(168 + dis)} 990 ${x(166 + dis)} 950 Q${x(142 + dis)} 940 ${x(152 + dis)} 906 Z`, '#8d7f78', 8); yol(`M${x(150 + dis * 0.8)} 716 L${x(176 + dis)} 706 M${x(152 + dis * 0.8)} 738 L${x(172 + dis)} 734`, null, 5); };
+    kol(1, poz ? 150 : 62); kol(-1, 62); yol('M462 470 L396 500 Q388 520 402 600 L406 900 Q512 922 618 900 L622 600 Q636 520 628 500 L562 470 Z', '#e9e2d2'); yol('M476 474 L512 520 L548 474', '#cfc6b2', 7); yol('M500 520 L524 520 L534 700 L512 736 L490 700 Z', '#39465c', 7); yol('M430 780 L470 800 M428 806 L458 822 M596 760 L570 776', null, 5);
+    yol('M392 236 L372 96 L470 168 Z', '#8d7f78'); yol('M632 236 L652 96 L554 168 Z', '#8d7f78'); elips(512, 300, 142, 172, '#8d7f78', 10); elips(512, 392, 70, 50, '#cbbfae', 6);
+    for (const x of [450, 574]) { elips(x, 276, 34, 22, '#efe6c8', 7); k.fillStyle = M; k.beginPath(); k.arc(x, 282, 11, 0, 7); k.fill(); yol(`M${x - 38} 268 L${x + 38} 268`, null, 11); yol(`M${x - 40} 230 L${x + 36} 226`, null, 12); } yol('M494 346 L530 346 L512 366 Z', M, 4); if (agiz === 'kapali') yol('M486 402 Q512 394 540 404', null, 7); else elips(512, 404, agiz === 'a' ? 24 : 30, agiz === 'a' ? 24 : 12, '#4a1a1f', 7);
+    const v = k.getImageData(0, 0, 1024, 1536), z = [...v.data.slice(0, 3)]; let t = 7, x0 = 1024, y0 = 1536, x1 = 0, y1 = 0; for (let y = 0; y < 1536; y++) for (let x = 0; x < 1024; x++) { const i = (y * 1024 + x) * 4; if (Math.hypot(v.data[i] - z[0], v.data[i + 1] - z[1], v.data[i + 2] - z[2]) > 60) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } } for (let i = 0; i < v.data.length; i += 4) { t = (t * 1103515245 + 12345) & 0x7fffffff; const g = ((t >> 12) % 17) - 8; for (let j = 0; j < 3; j++) v.data[i + j] += g; } k.putImageData(v, 0, 0); return { b64: c.toDataURL(tur, 0.86).split(',')[1], kutu: { x: x0, y: y0, en: x1 - x0 + 1, boy: y1 - y0 + 1 } };
+  }, [agiz, poz, tur, zemin]);
+  return { name: `karakterim.${tur === 'image/png' ? 'png' : 'jpg'}`, mimeType: tur, buffer: Buffer.from(b64, 'base64'), kutu };
+}
+/** Ağzın yeri, resmin 0-1 ölçüsünde. */
+export const AGIZ = [512 / 1024, 402 / 1536];
+/** Kâğıttaki büyük resmin bir noktasına tıklar. Resim, karakterin kutusunu yüzde 4 payla gösterir; ağız seçilirken yalnız üst yüzde 62'si görünür. */
+export async function dokun(s, kutu, [x, y], ust = 1) {
+  const pay = kutu.boy * 0.04, t = s.locator('.dokun canvas'), k = await t.boundingBox();
+  await t.click({ position: { x: ((x * 1024 - kutu.x + pay) / (kutu.en + 2 * pay)) * k.width, y: ((y * 1536 - kutu.y + pay) / ((kutu.boy + 2 * pay) * ust)) * k.height }, force: true });
+}
