@@ -21,7 +21,7 @@ ${kisi(p)}${json ? `\nÇizim tarzı: ${tarz(p)}` : ''}
 
 Kurallar:
 - ${SENARYO_KURALI} Her sahnenin sözü 1 veya 2 kısa cümledir.
-- Sahneler aynı küçük olayı sırayla anlatır.
+- Sahneler aynı küçük olayı sırayla anlatır. İlk sahne kimin ne yaşadığını tanıtır. Son sahne olayı bir söz veya tepkiyle kapatır, hikâye yarıda kesilmiş gibi bitmez.
 - ${json ? '"visual" alanında' : 'Görsel satırında'} yalnız mekânı ve nesneleri tarif et. Karakteri program ayrıca ekler.
 - ${json ? SAHNE_JSON : `Cevabı düz yazı olarak, tam bu biçimde ver. Başka bir şey ekleme.
 

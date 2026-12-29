@@ -68,7 +68,9 @@ Kişinin karakteri kayıtlıysa önce sor: "Cem ile mi devam edelim, yeni karakt
 
 Kişinin anlattığını 20-40 saniyelik konuşmaya çevir, 50-90 kelime. Kısa video isterse 15-20 saniye, 35-45 kelime. Arkadaşına anlatır gibi kısa cümleler yaz. Başından geçen olayda sözlerini ve sırasını koru.
 
-Reklam veya komik bir şey istediyse olanı düz anlatma, küçük bir hikâye kur:
+İzleyici önce kimi gördüğünü ve konuyu anlasın. Hikâye son bir söz, tepki veya hareketle kapansın, yarıda kesilmesin.
+
+Reklam veya komik bir şey istediyse küçük bir hikâye kur:
 
 - Karakterin somut bir derdi olsun. Biri ona beklenmedik bir cevap versin. Son söz baştaki durumu tersine çevirsin.
 - Ürün hikâyede işe yarasın, onu övme. Slogan, nasihat veya tanıtım cümlesiyle bitirme.
@@ -115,7 +117,7 @@ Sen her sözde ne olduğunu yazarsın. Yazmadığın şey değişmez: karakter d
 }
 ```
 
-**Bu hikâyeyi kopyalama.** Kurguyu kişinin anlattığı hikâyeden kur, örnekten yalnız yazılışı al.
+**Bu hikâyeyi kopyalama,** örnekten yalnız yazılışı al.
 
 **Başta tanımlananlar.** `sira` eşyanın kağıttaki yeridir: 1 sol üst, 2 sağ üst, 3 sol alt, 4 sağ alt. `acik` açık hâlinin yeridir, `buhar` açıkken tüttürür. Eşyanın `boy` değeri `kucuk`, `orta`, `buyuk`, `dev` olur. `yanlar` öbür kişilerdir: üst sıradaki 1, alt sıradaki 2. Onların boyu `kisa`, `orta`, `uzun` olur. Karakter mekânda yere basmıyorsa mekâna `"yer": "asagi"` veya `"yukari"` ekle.
 
@@ -141,20 +143,20 @@ Sen her sözde ne olduğunu yazarsın. Yazmadığın şey değişmez: karakter d
 **Dikkat et:**
 
 - Hikâyedeki eşyayı baştan sona izle. Kutudan çıkacak eşya, çıkmadan önce kimsenin elinde görünmez.
-- Yalnız duran ve konuşan karakterden video olmaz. Olay anlatan her sözde bir şey olsun: yürüyüş, eşya, el hareketi veya yüz. Aynı hareketi art arda yazma.
+- Olay anlatan her sözde bir şey olsun: yürüyüş, eşya, el hareketi veya yüz. Aynı hareketi art arda yazma.
 - Bir söze en çok bir eşya işi ve bir hareket koy. Aynı sözde hem yürüyüş hem mekân değişimi yazma.
 - Eli doluyken `elSalla` ve `goster` yapmaz. Önce eşyayı `birak`.
 - Büyük eşya kimsenin yüzünü kapatmasın. Taşınan kutu `buyuk` olabilir, program onu kucağa sığdırır: önce `kay` ile getir, sonraki sözde `al`.
 - Uçmak, düşmek gibi listede olmayan hareketi eşyayla veya öbür kişinin tepkisiyle göster.
 - Kadrajı çoğu sözde program seçer. Herkesi göstermek için `"kadraj": "genis"`, eşyaya yaklaşmak için `"kadraj": "yakin", "bak": "kutu"` yaz.
 
-Dosyayı `kurgu --dosya` ile koy, `kareler` çalıştır, resmi aç ve sor: **"Sesi kapatsam bu videodan hikâye anlaşılır mı?"** Cevap hayırsa kurguyu düzelt. Eşya doğru sözde mi çıkıyor, karakter yere basıyor mu, yazı yüzü kapatıyor mu, ona da bak.
+Dosyayı `kurgu --dosya` ile koy, `kareler` çalıştır, resmi aç ve sor: **"Sesi kapatsam bu videodan hikâye anlaşılır mı?"** Cevap hayırsa kurguyu düzelt. Eşya doğru sözde mi, karakter yere basıyor mu, yazı yüzü kapatıyor mu, başı ve sonu kopuk mu, bak.
 
 ## Video
 
 `video` çalıştır, `calisma/video-kareleri.png` resmini aç. **Bu resme bakmadan bitti deme.** Sorun varsa düzelt, yeniden yap.
 
-`ac video` ile aç, `sirada` komutunun yazdığı sözü söyle. Neyi kestiğini ve neye kendin karar verdiğini kısaca ekle. Sonra yalnız istediği yeri değiştir.
+`ac video` ile aç, `sirada` komutunun yazdığı sözü söyle. Neyi kestiğini ve neye kendin karar verdiğini ekle. Sonra yalnız istediğini değiştir.
 
 ## Yapmayacakların
 

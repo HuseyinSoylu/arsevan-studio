@@ -8,7 +8,7 @@ import { bosCekim, type CekimAyari, type CekimPlani, type PlanliCekim, type Soz 
 
 type Stil = Kurgu['stil'];
 /** Bir çekimin en kısa süresi ve filmin sonundaki sessiz bakış (ms). */
-export const EN_KISA = 700, BAKIS = 800;
+export const EN_KISA = 700, /** son sözden sonra karakterin hareketini bitirip sustuğu süre; kısa olunca video yarıda kesilmiş gibi durur */ BAKIS = 1800;
 /** Yüz ifadesi, söz bittikten sonra çekimin en az bu kadarı kaldıysa görünür (ms). */
 const IFADE_YERI = 350;
 /** KARE: bir sinema karesi (ms). KES: kesme sözün başından bu kadar önce gelir; yeni görüntü sözden 2-3 kare önce görünür. */
@@ -93,7 +93,7 @@ interface Parca { i: number; j: number; ayar: CekimAyari | null }
 /** Bölünmüş parça; aynı parçanın dilimleri aynı görüntüyü başka kadrajla gösterir. */
 interface Dilim { i: number; j: number; bas: number; son: number }
 
-export function cekimPlani(sozler: Soz[], ayarlar: CekimAyari[], pozlar: string[], sureMs: number, stil: Stil, bakis = BAKIS): CekimPlani {
+export function cekimPlani(sozler: Soz[], ayarlar: CekimAyari[], pozlar: string[], sureMs: number, stil: Stil): CekimPlani {
   const n = sozler.length, { uzun, hedef } = HUY[stil], { araliklar, bulunamayan } = sozEsle(sozler, ayarlar);
   const susma = (i: number) => Math.max(0, sozler[i]!.bas - sozler[i - 1]!.son);
   /** i. sözden önceki kesme. Sözler bitişikse önceki sözün sonunun üstüne biner. */
@@ -101,7 +101,7 @@ export function cekimPlani(sozler: Soz[], ayarlar: CekimAyari[], pozlar: string[
   /** i. sözden önce konuşmanın ne kadar ayrıldığı. */
   const ayrik = (i: number) => (i <= 0 || i >= n ? 2 : (bitirir(sozler[i - 1]!.soz) ? 1 : ARA.test(sozler[i - 1]!.soz) ? 0.4 : 0) + Math.min(1, susma(i) / 600));
   /** Sessiz bakıştan önceki son çekimin bittiği an. */
-  const sonAn = (p: Parca) => Math.round(Math.max(kes(p.i) + EN_KISA, (sozler[n - 1]?.son ?? 0) + (p.ayar?.sonra ? 600 : 250), sureMs - bakis));
+  const sonAn = (p: Parca) => Math.round(Math.max(kes(p.i) + EN_KISA, (sozler[n - 1]?.son ?? 0) + (p.ayar?.sonra ? 600 : 250), sureMs - BAKIS));
   const bitis = (p: Parca) => (p.j >= n ? sonAn(p) : kes(p.j)), boy = (p: Parca) => bitis(p) - kes(p.i);
 
   const parcalar: Parca[] = []; let yer = 0;
@@ -186,8 +186,8 @@ export function cekimPlani(sozler: Soz[], ayarlar: CekimAyari[], pozlar: string[
     return l.flatMap((c, k) => { const kelimeler = c.map((i) => ({ kelime: sozler[i]!.soz, basMs: sozler[i]!.bas, bitMs: sozler[i]!.son })), boyali = vurgu ? c.flatMap((i, m) => (i >= vurgu[0] && i < vurgu[1] ? [m] : [])) : [], sonraki = l[k + 1]; return yaziBol({ metin: '', basMs: kelimeler[0]!.basMs, sonMs: kelimeler.at(-1)!.bitMs, kelimeler, vurguYeri: boyali.length ? [boyali[0]!, boyali.at(-1)! + 1] : null }, sonraki ? sozler[sonraki[0]!]!.bas : enGec); }).map((y) => ({ ...y, bas: Math.max(y.bas, d.bas) }));
   }
 
-  // Söz bitince karakter kameraya 0,8 saniye sessizce bakar
-  const son = cekimler.at(-1)!, ifade = son.tur === 'karakter' ? son.ayar.ifade : ''; cekimler.push({ bas: son.son, son: son.son + bakis, tur: 'karakter', ayar: { ...bosCekim(''), ifade }, ifadeAni: ifade ? son.son : null, poz: '', pozAni: son.son, kadraj: son.tur === 'karakter' && son.kadraj === 'yakin' ? 'orta' : 'yakin', sozler: [], sozBit: son.son });
+  // Söz bitince karakter kameraya BAKIS kadar sessizce bakar
+  const son = cekimler.at(-1)!, ifade = son.tur === 'karakter' ? son.ayar.ifade : ''; cekimler.push({ bas: son.son, son: son.son + BAKIS, tur: 'karakter', ayar: { ...bosCekim(''), ifade }, ifadeAni: ifade ? son.son : null, poz: '', pozAni: son.son, kadraj: son.tur === 'karakter' && son.kadraj === 'yakin' ? 'orta' : 'yakin', sozler: [], sozBit: son.son });
   return { cekimler, yazilar, efektler: efektSec(efektler).flatMap((e) => { const t = ikinciVurus.get(e.ms); return t ? [e, { ms: t, ad: e.ad }] : [e]; }), bulunamayan };
 }
 /** İki vuruşun arası ve yumruğun değdiği süre; yürüyüşte bir adımın süresi (sinema karesi). */

@@ -10,7 +10,7 @@ import { agizPlani } from '../cekim/agiz.ts';
 import type { Oku, Sorun } from '../cekim/ac.ts';
 import { agizDizisi, type CekimAraclari, cekimCiz as cekimliCiz, type CekimHazir, cekimHazirla } from '../cekim/ciz.ts';
 import { kuklaAc } from '../cekim/kukla-ac.ts';
-import { cekimPlani } from '../cekim/plan.ts';
+import { BAKIS, cekimPlani } from '../cekim/plan.ts';
 import { oyunCiz, type OyunHazir, oyunHazirla, oyunYaziY } from '../cekim/sahne-ciz.ts';
 import { esyaSesleri, sahnePlani, type SahnePlani } from '../cekim/sahne-plan.ts';
 import type { Zarf } from '../ses/zarf.ts';
@@ -18,7 +18,7 @@ import { type CekimPlani, type PlanliCekim, SEKILLER } from '../cekim/tur.ts';
 import { cekimleKurulur, hazirKukla, kuklaMi, setPozlari } from '../kahramanlar.ts';
 import { BOY, EN, HZ, type Fps, type Kurgu, type Proje, type Sahne } from '../ortak.ts';
 import type { Oyuncu } from '../rig/index.ts';
-import { type Cizer, elKutulari, kafaKutusu, karakterYeri, ONCE, renkVer, sahneKaresi, type SahneSesi } from './ciz.ts';
+import { type Cizer, elKutulari, kafaKutusu, karakterYeri, ONCE, renkVer, sahneKaresi, type SahneSesi, SONRA } from './ciz.ts';
 import { bolumPlani, pozKur } from './poz.ts';
 import { kis, yumusak } from './zaman.ts';
 import { sahneYeri, zeminCiz } from './zemin.ts';
@@ -32,7 +32,7 @@ export function filmKur(sahneler: FilmSahnesi[], fps: Fps, kurgu?: Kurgu, muzik:
   const kuklali = !!proje && kuklaMi(proje.cizim);
   const ilk: number[] = []; let kareler = 0; for (const { ses } of sahneler) { ilk.push(kareler); kareler += sahneKaresi(ses.pcm, fps); }
   const ms = (kare: number) => (kare * 1000) / fps, sesBas = (i: number) => ms(ilk[i]!) + ONCE, pozlar = proje ? setPozlari(proje.cizim) : null, cekimli = !!proje && !!sahneler.length && cekimleKurulur(proje, sahneler.map((x) => x.sahne), pozlar), sesUzunlugu = ms(kareler);
-  const sozler = cekimli ? sahneler.flatMap((x, i) => sozBul(x).map((k) => ({ soz: k.kelime, bas: k.basMs + sesBas(i), son: k.bitMs + sesBas(i) }))) : [], cekim = cekimli ? cekimPlani(sozler, proje.cekimler, pozlar ?? [], sesUzunlugu, kurgu?.stil ?? 'komik', kuklali ? 1000 : undefined) : null; if (cekim) kareler = Math.max(kareler, Math.ceil(((cekim.cekimler.at(-1)?.son ?? 0) * fps) / 1000));
+  const sozler = cekimli ? sahneler.flatMap((x, i) => sozBul(x).map((k) => ({ soz: k.kelime, bas: k.basMs + sesBas(i), son: k.bitMs + sesBas(i) }))) : [], cekim = cekimli ? cekimPlani(sozler, proje.cekimler, pozlar ?? [], sesUzunlugu, kurgu?.stil ?? 'komik') : null; if (cekim) kareler = Math.max(kareler, Math.ceil(((cekim.cekimler.at(-1)?.son ?? 0) * fps) / 1000)); else if (sahneler.length) kareler += Math.ceil(((BAKIS - SONRA) * fps) / 1000);
   const pcm = new Float32Array((kareler / fps) * HZ), zarflar = sahneler.map((x, i) => ({ basMs: sesBas(i), zarf: x.ses.zarf })); sahneler.forEach(({ ses }, i) => pcm.set(ses.pcm, (ilk[i]! / fps) * HZ + (ONCE / 1000) * HZ));
   if (cekim) {
     const guc = sesGucu(pcm), agiz = agizPlani(sozler, guc, ms(kareler), fps), sahne = kuklali ? { plan: sahnePlani(sozler, proje!.cekimler, ms(kareler)), guc: Float32Array.from({ length: kareler }, (_, i) => kis(guc(ms(i)) / 0.16)) } : null; if (sahne) { cekim.efektler = [...cekim.efektler, ...esyaSesleri(sahne.plan)].sort((a, b) => a.ms - b.ms); cekim.bulunamayan.push(...sahne.plan.bulunamayan); }

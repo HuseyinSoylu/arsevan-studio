@@ -4,7 +4,8 @@ import { baglanti, dugme, h, katli, secim, taraf } from '../dom.ts';
 import { cizimUyarisi } from '../cekim/uyari.ts';
 import { ArsHata } from '../hatalar.ts';
 import { type Fps, icerikIzi } from '../ortak.ts';
-import { Cizer, sahneKaresi } from '../sahne/ciz.ts';
+import { BAKIS } from '../cekim/plan.ts';
+import { Cizer, sahneKaresi, SONRA } from '../sahne/ciz.ts';
 import { filmHazirla, filmKur } from '../sahne/film.ts';
 import { type Asama, videoUret } from '../uretim.ts';
 import { kalanSozu } from '../uretim/kalan.ts';
@@ -70,7 +71,7 @@ export function videoEkrani(b: Baglam): Panel {
   }
   const bak = () => { api.durum().then((y) => { if (y.ffmpeg !== ffmpeg) { ffmpeg = y.ffmpeg; b.tazele(); } }, bilgi.hata); }; bak();
   if (!ffmpeg) return { govde: [bilgi.yer, hataKutusu(new ArsHata('ARS-102'))], ana: dugme('Yeniden bak', bak, 'ana') };
-  const izle = () => { d.kurulus.then(() => o.film(d.film(), d.proje, d.oyuncu, d.proje.kurgu, d.muzik)).catch(bilgi.hata); }, sure = film.reduce((t, x) => t + (sahneKaresi(x.ses.pcm, d.proje.fps) / d.proje.fps) * 1000, 0);
+  const izle = () => { d.kurulus.then(() => o.film(d.film(), d.proje, d.oyuncu, d.proje.kurgu, d.muzik)).catch(bilgi.hata); }, sure = film.reduce((t, x) => t + (sahneKaresi(x.ses.pcm, d.proje.fps) / d.proje.fps) * 1000, BAKIS - SONRA);
   // Yazı yazılırken ekran yeniden kurulmaz; cümle ve düğme yerinde değişir, "Videoyu yap"a basış boşa gitmez
   const sesli = d.proje.sahneler.filter((_, i) => d.sahneSesi(i)), sozu = h('p', { role: 'status' }), ekle = h('div', { sinif: 'sira' }, dugme('Altyazı ekle', altyaziSor, 'orta')), yazilar = alt ? sesli.map((s) => yaziAlani(d, s, `${sesli.length > 1 ? `${d.proje.sahneler.indexOf(s) + 1}. bölüm: ` : ''}${s.ses?.duyulan.length ? 'Altyazın, yanlış varsa düzelt' : 'Ne dediğini yaz'}`, () => undefined)) : [], soyle = () => {
     const yok = yazisiz(d), kurgusuz = d.proje.kurgu.stil === 'yok', hic = kurgusuz || yok.length === sesli.length, eksigi = !hic && yok.length ? ` ${sirali(yok.map((s) => d.proje.sahneler.indexOf(s) + 1))} bölümün altyazısı yok.` : ''; sozu.textContent = benim && !guncel ? `Değişikliğin videoda yok.${hic && !kurgusuz ? ' Altyazısı yok.' : eksigi}` : `Video ${Math.round(sure / 1000)} saniye${hic ? ', altyazısı yok.' : ` sürecek.${eksigi}`}`; ekle.hidden = !!alt || kurgusuz || !yok.length;
